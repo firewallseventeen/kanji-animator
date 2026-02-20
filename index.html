@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Japanese Writing Animator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+        :root {
+            --bg-color: #fdfaf6;
+            --card-bg: #ffffff;
+            --text-main: #2c3e50;
+            --text-muted: #7f8c8d;
+            --primary-color: #4a69bd;
+            --stroke-color: #34495e;
+            --number-color: #d35400; /* High contrast orange for light mode */
+            --border-color: #e0e0e0;
+            --genko-line: #f1f1f1;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-color: #1a1a1a;
+                --card-bg: #242424;
+                --text-main: #e0e0e0;
+                --text-muted: #a0a0a0;
+                --primary-color: #6a89cc;
+                --stroke-color: #cfd8dc;
+                --number-color: #ffaa66; /* Bright orange for dark mode */
+                --border-color: #333333;
+                --genko-line: #2d2d2d;
+            }
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 1rem;
+            margin: 0;
+        }
+
+        .container { max-width: 1000px; }
+
+        h1 { 
+            font-size: 1.8rem;
+            font-weight: 400; 
+            text-align: center; 
+            margin: 1.5rem 0 0.2rem 0;
+        }
+        
+        .subtitle { 
+            text-align: center; 
+            color: var(--text-muted); 
+            margin-bottom: 2rem;
+            font-size: 0.85rem;
+        }
+
+        /* New Input Section Layout */
+        .input-section {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .input-section input {
+            width: 100%;
+            margin-bottom: 1.2rem;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            font-size: 1.1rem;
+            border: 1.5px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-main);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-section input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 105, 189, 0.1);
+            outline: none;
+        }
+
+        .animate-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: transform 0.1s, opacity 0.2s;
+            display: inline-block;
+            margin: 0 auto;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .animate-btn:active {
+            transform: scale(0.96);
+        }
+
+        .animate-btn:hover {
+            opacity: 0.9;
+            background-color: var(--primary-color);
+        }
+
+        #kanji-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1rem;
+        }
+
+        .kanji-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .char-label { 
+            font-size: 1.2rem; 
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .genko-wrapper {
+            width: 110px;
+            height: 110px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--genko-line);
+            position: relative;
+        }
+
+        .genko-wrapper::before, .genko-wrapper::after {
+            content: "";
+            position: absolute;
+            background-color: var(--genko-line);
+            opacity: 0.5;
+        }
+
+        .genko-wrapper::before {
+            top: 50%; left: 0; width: 100%; height: 1px;
+            border-top: 1px dashed var(--number-color);
+            background: none;
+        }
+
+        .genko-wrapper::after {
+            left: 50%; top: 0; width: 1px; height: 100%;
+            border-left: 1px dashed var(--number-color);
+            background: none;
+        }
+
+        .kanji-svg {
+            width: 100%; height: 100%;
+            display: block; position: relative; z-index: 1;
+        }
+
+        .kanji-svg path {
+            stroke: var(--stroke-color);
+            stroke-width: 3.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: stroke-dashoffset 0.6s ease-in-out;
+        }
+
+        .kanji-svg text {
+            font-size: 9px !important;
+            fill: var(--number-color) !important;
+            font-weight: 600;
+            opacity: 1;
+        }
+
+        .btn-replay {
+            background: var(--bg-color); 
+            border: 1px solid var(--border-color); 
+            color: var(--text-muted);
+            padding: 6px 0;
+            width: 100%;
+            font-size: 0.6rem; 
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .btn-replay:hover {
+            background: var(--border-color);
+            color: var(--text-main);
+        }
+
+        @media (max-width: 480px) {
+            .animate-btn { width: 100%; }
+            #kanji-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Writing Animator</h1>
+        <p class="subtitle">Belajar urutan menulis Jepang dengan panduan Genkō Yōshi.</p>
+
+        <div class="input-section">
+            <input type="text" id="input-text" placeholder="Masukkan teks Jepang di sini..." value="日本語">
+            <button class="animate-btn" onclick="processInput()">ANIMATE</button>
+        </div>
+
+        <div id="kanji-grid"></div>
+    </main>
+
+    <script>
+        const KANJIVG_CDN = "https://cdn.jsdelivr.net/gh/kanjivg/kanjivg@master/kanji/";
+
+        async function processInput() {
+            const grid = document.getElementById('kanji-grid');
+            const text = document.getElementById('input-text').value;
+            grid.innerHTML = '';
+
+            const chars = [...text].filter(char => isJapanese(char));
+            if (chars.length === 0) {
+                grid.innerHTML = '<p style="text-align:center; width:100%; color:var(--text-muted); margin-top:2rem">Karakter tidak ditemukan.</p>';
+                return;
+            }
+
+            for (const char of chars) {
+                await createCharCard(char, grid);
+            }
+        }
+
+        async function createCharCard(char, container) {
+            const hex = char.charCodeAt(0).toString(16).padStart(5, '0');
+            const url = `${KANJIVG_CDN}${hex}.svg`;
+            const card = document.createElement('div');
+            card.className = 'kanji-card';
+            
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error();
+                const svgText = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(svgText, "image/svg+xml");
+                const svgElement = doc.querySelector('svg');
+                svgElement.removeAttribute('style');
+                svgElement.classList.add('kanji-svg');
+                
+                card.innerHTML = `
+                    <div class="char-label">${char}</div>
+                    <div class="genko-wrapper"></div>
+                    <button class="btn-replay" onclick="replayAnimation(this)">REPLAY</button>
+                `;
+                card.querySelector('.genko-wrapper').appendChild(svgElement);
+                container.appendChild(card);
+                runAnimation(svgElement);
+            } catch (err) {
+                card.innerHTML = `<div class="char-label">${char}</div><p style="font-size:10px; color:#e74c3c">No Data</p>`;
+                container.appendChild(card);
+            }
+        }
+
+        function runAnimation(svg) {
+            const paths = Array.from(svg.querySelectorAll('path[id*="-s"]'));
+            paths.forEach(path => {
+                const len = path.getTotalLength();
+                path.style.transition = 'none';
+                path.style.strokeDasharray = len;
+                path.style.strokeDashoffset = len;
+            });
+            paths.forEach((path, i) => {
+                setTimeout(() => {
+                    path.style.transition = 'stroke-dashoffset 0.6s ease-in-out';
+                    path.style.strokeDashoffset = '0';
+                }, i * 650);
+            });
+        }
+
+        function replayAnimation(btn) {
+            runAnimation(btn.closest('.kanji-card').querySelector('svg'));
+        }
+
+        function isJapanese(char) {
+            const cp = char.charCodeAt(0);
+            return (
+                (cp >= 0x3040 && cp <= 0x30FF) || // Hiragana & Katakana
+                (cp >= 0x4E00 && cp <= 0x9FFF) || // Kanji
+                (cp >= 0x3400 && cp <= 0x4DBF) || // Kanji Ext A
+                (cp >= 0x3000 && cp <= 0x303F)    // Punctuation
+            );
+        }
+
+        processInput();
+    </script>
+</body>
+</html>

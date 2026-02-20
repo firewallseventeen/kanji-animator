@@ -1,0 +1,16 @@
+# Environments
+venv/
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Project Specific
+kanjivg-master/
+output_gifs/
+
+# OS specific
+.DS_Store
+Thumbs.db
