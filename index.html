@@ -1,9 +1,52 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Japanese Writing Animator</title>
+    
+    <!-- SEO Meta Tags -->
+    <title>Japanese Writing Animator - Belajar Urutan Menulis Kanji & Hiragana</title>
+    <meta name="description" content="Alat bantu belajar urutan menulis karakter Jepang (Kanji, Hiragana, Katakana) secara interaktif dengan panduan Genkō Yōshi. Gratis, cepat, dan mobile-friendly.">
+    <meta name="keywords" content="belajar bahasa jepang, urutan menulis kanji, stroke order kanji, hiragana, katakana, japanese writing animator, genko yoshi, kanjivg">
+    <meta name="author" content="Japanese Writing Animator">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mnurfaadil.github.io/Japanese-Writing-Animator/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mnurfaadil.github.io/Japanese-Writing-Animator/">
+    <meta property="og:title" content="Japanese Writing Animator - Belajar Urutan Menulis Kanji">
+    <meta property="og:description" content="Cara mudah belajar menulis karakter Jepang (Kanji, Hiragana, Katakana) dengan animasi langkah-demi-langkah.">
+    <meta property="og:image" content="https://mnurfaadil.github.io/Japanese-Writing-Animator/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mnurfaadil.github.io/Japanese-Writing-Animator/">
+    <meta property="twitter:title" content="Japanese Writing Animator - Belajar Urutan Menulis Kanji">
+    <meta property="twitter:description" content="Cara mudah belajar menulis karakter Jepang (Kanji, Hiragana, Katakana) dengan animasi langkah-demi-langkah.">
+    <meta property="twitter:image" content="https://mnurfaadil.github.io/Japanese-Writing-Animator/og-image.jpg">
+
+    <!-- JSON-LD Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Japanese Writing Animator",
+      "url": "https://mnurfaadil.github.io/Japanese-Writing-Animator/",
+      "description": "Alat interaktif untuk mempelajari urutan coretan (stroke order) karakter Jepang.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
     <style>
         :root {
@@ -206,7 +249,7 @@
 </head>
 <body>
     <main class="container">
-        <h1>Writing Animator</h1>
+        <h1>Japanese Writing Animator</h1>
         <p class="subtitle">Belajar urutan menulis Jepang dengan panduan Genkō Yōshi.</p>
 
         <div class="input-section">
@@ -215,6 +258,37 @@
         </div>
 
         <div id="kanji-grid"></div>
+
+        <hr style="margin-top: 4rem;">
+
+        <section id="about" style="margin-top: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+            <h2>Tentang Japanese Writing Animator</h2>
+            <p>
+                <strong>Japanese Writing Animator</strong> adalah alat gratis untuk membantu pelajar bahasa Jepang memahami 
+                <em>stroke order</em> atau urutan coretan karakter Kanji, Hiragana, dan Katakana. Menggunakan data dari 
+                <a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>, alat ini menampilkan 
+                animasi langkah demi langkah dalam menulis setiap karakter.
+            </p>
+            
+            <h3>Mengapa Urutan Menulis (Stroke Order) Penting?</h3>
+            <p>
+                Dalam bahasa Jepang, urutan coretan bukan hanya soal estetika, tetapi juga membantu dalam:
+            </p>
+            <ul>
+                <li>Meningkatkan keterbacaan tulisan tangan.</li>
+                <li>Mempercepat proses menghafal karakter baru.</li>
+                <li>Membantu penggunaan kamus berbasis coretan.</li>
+                <li>Menghasilkan keseimbangan proporsi yang benar pada kertas kotak (Genkō Yōshi).</li>
+            </ul>
+
+            <h3>Cara Menggunakan:</h3>
+            <ol>
+                <li>Ketik kata atau kalimat dalam bahasa Jepang (Kanji/Hiragana/Katakana) pada kolom input di atas.</li>
+                <li>Klik tombol <strong>ANIMATE</strong>.</li>
+                <li>Lihat urutan coretan yang muncul secara otomatis.</li>
+                <li>Klik <strong>REPLAY</strong> jika Anda ingin mengulang animasi pada karakter tertentu.</li>
+            </ol>
+        </section>
     </main>
 
     <script>
